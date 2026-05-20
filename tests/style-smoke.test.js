@@ -12,7 +12,7 @@ test('style.css defines the PotMate palette, glossy cards, and richer balanced-d
     '.onboarding-screen--mockup-bg',
     '.onboarding-hotspot',
     '.sr-only',
-    'onboarding-mockup.png',
+    'onboarding-campus-friends.png',
     '.hub-highlight',
     '.filter-row',
     '.spotlight-grid',

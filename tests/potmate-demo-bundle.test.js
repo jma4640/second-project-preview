@@ -9,6 +9,7 @@ test('potmate_demo.html is a self-contained browser demo for the balanced PotMat
     '<main id="app"',
     '<style>',
     '--color-main: #AA01E7',
+    'data:image/png;base64,',
     'window.PotMateSeed',
     'PotMateCore',
     'radius-filter',

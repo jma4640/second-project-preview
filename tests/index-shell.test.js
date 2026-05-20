@@ -20,5 +20,5 @@ test('index.html exposes the PotMate mobile webapp mount points', () => {
 });
 
 test('student onboarding mockup asset exists for the live entry screen', () => {
-  assert.equal(fs.existsSync('images/onboarding-mockup.png'), true);
+  assert.equal(fs.existsSync('images/onboarding-campus-friends.png'), true);
 });

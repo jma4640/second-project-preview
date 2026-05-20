@@ -7,8 +7,22 @@ function readText(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), 'utf8');
 }
 
+function inlineCssImages(css) {
+  return css.replace(/url\("\.\.\/images\/([^"]+)"\)/g, (match, fileName) => {
+    const imagePath = path.join(root, 'images', fileName);
+    if (!fs.existsSync(imagePath)) {
+      return match;
+    }
+
+    const extension = path.extname(fileName).slice(1).toLowerCase();
+    const mimeType = extension === 'jpg' || extension === 'jpeg' ? 'image/jpeg' : 'image/png';
+    const base64 = fs.readFileSync(imagePath).toString('base64');
+    return `url("data:${mimeType};base64,${base64}")`;
+  });
+}
+
 function escapeStyle(css) {
-  return css.replace(/<\/style/gi, '<\\/style');
+  return inlineCssImages(css).replace(/<\/style/gi, '<\\/style');
 }
 
 function escapeScript(js) {
